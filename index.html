@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LokSetu-AI — Government Schemes Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-void: #0d0f14;
+    --bg-deep: #111318;
+    --bg-surface: #161921;
+    --bg-raised: #1c1f29;
+    --bg-elevated: #212535;
+    --glass-fill: rgba(255,255,255,0.028);
+    --glass-border: rgba(255,255,255,0.065);
+    --glass-border-bright: rgba(255,255,255,0.12);
+    --navy-deep: #0a0e1a;
+    --navy-mid: #0f1628;
+    --navy-accent: #1a2540;
+    --frost: rgba(200,210,235,0.07);
+    --frost-bright: rgba(200,210,235,0.13);
+    --silver: #a8b2c8;
+    --silver-dim: #6b7591;
+    --silver-bright: #d0d8ea;
+    --text-primary: #e2e8f2;
+    --text-secondary: #8898b8;
+    --text-muted: #4a5570;
+    --text-dim: #2e364d;
+    --accent-cyan: #4dd4e8;
+    --accent-cyan-dim: rgba(77,212,232,0.12);
+    --accent-cyan-glow: rgba(77,212,232,0.08);
+    --accent-indigo: #6d82f5;
+    --accent-indigo-dim: rgba(109,130,245,0.1);
+    --accent-mint: #3ecfaa;
+    --accent-mint-dim: rgba(62,207,170,0.1);
+    --accent-amber: #e8c94d;
+    --accent-amber-dim: rgba(232,201,77,0.08);
+    --shadow-deep: 0 24px 64px rgba(0,0,0,0.6);
+    --shadow-glass: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+    --shadow-btn: 0 4px 16px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg-void);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    cursor: default;
+  }
+
+  /* ── DOT MATRIX BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(100,120,180,0.18) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── AMBIENT LIGHT ORBS ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% 10%, rgba(77,212,232,0.04) 0%, transparent 65%),
+      radial-gradient(ellipse 700px 600px at 90% 85%, rgba(109,130,245,0.05) 0%, transparent 65%),
+      radial-gradient(ellipse 500px 400px at 50% 50%, rgba(62,207,170,0.025) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 240px 1fr 320px;
+    grid-template-rows: 56px 1fr;
+    grid-template-areas:
+      "header header header"
+      "sidebar main panel";
+    gap: 0;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    background: rgba(13,15,20,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .topbar-brand {
+    width: 240px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px;
+    border-right: 1px solid var(--glass-border);
+    height: 100%;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-indigo) 100%);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: #0d0f14;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+    box-shadow: 0 0 16px rgba(77,212,232,0.25);
+  }
+
+  .brand-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: var(--silver-bright);
+    text-transform: uppercase;
+  }
+
+  .brand-tag {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .topbar-nav {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 24px;
+    height: 100%;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .nav-item:hover { color: var(--text-primary); background: var(--glass-fill); }
+
+  .nav-item.active {
+    color: var(--accent-cyan);
+    background: var(--accent-cyan-dim);
+    border: 1px solid rgba(77,212,232,0.15);
+  }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .nav-item.active .nav-dot { opacity: 1; box-shadow: 0 0 6px currentColor; }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+    border-left: 1px solid var(--glass-border);
+    height: 100%;
+  }
+
+  .status-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: rgba(62,207,170,0.1);
+    border: 1px solid rgba(62,207,170,0.2);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--accent-mint);
+    text-transform: uppercase;
+  }
+
+  .status-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent-mint);
+    box-shadow: 0 0 6px var(--accent-mint);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .icon-btn {
+    width: 32px; height: 32px;
+    border-radius: var(--radius-sm);
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 14px;
+    transition: all 0.2s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--frost);
+    border-color: var(--glass-border-bright);
+    color: var(--text-primary);
+  }
+
+  .avatar {
+    width: 32px; height: 32px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--navy-accent), var(--accent-indigo-dim));
+    border: 1px solid var(--accent-indigo-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--accent-indigo);
+    cursor: pointer;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    grid-area: sidebar;
+    background: rgba(13,15,20,0.6);
+    backdrop-filter: blur(16px);
+    border-right: 1px solid var(--glass-border);
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    height: calc(100vh - 56px);
+    position: sticky;
+    top: 56px;
+  }
+
+  .sidebar-section-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 12px 10px 6px;
+    margin-top: 8px;
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    border: 1px solid transparent;
+  }
+
+  .sidebar-item:hover {
+    background: var(--glass-fill);
+    border-color: var(--glass-border);
+  }
+
+  .sidebar-item.active {
+    background: var(--glass-fill);
+    border-color: rgba(77,212,232,0.15);
+  }
+
+  .sidebar-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 2px; height: 60%;
+    background: var(--accent-cyan);
+    border-radius: 0 2px 2px 0;
+    box-shadow: 0 0 8px var(--accent-cyan);
+  }
+
+  .sidebar-icon {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .si-agri { background: rgba(62,207,170,0.12); color: var(--accent-mint); }
+  .si-edu { background: rgba(109,130,245,0.12); color: var(--accent-indigo); }
+  .si-health { background: rgba(232,100,100,0.12); color: #e87a7a; }
+  .si-women { background: rgba(232,130,200,0.1); color: #e882c8; }
+  .si-employ { background: rgba(77,212,232,0.1); color: var(--accent-cyan); }
+  .si-finance { background: rgba(232,201,77,0.1); color: var(--accent-amber); }
+  .si-housing { background: rgba(100,180,255,0.1); color: #78b4f5; }
+  .si-env { background: rgba(62,207,170,0.08); color: #5ed4a8; }
+  .si-food { background: rgba(232,170,77,0.1); color: #e8b04d; }
+
+  .sidebar-item:hover .sidebar-icon { transform: scale(1.05); }
+  .sidebar-item.active .sidebar-icon { box-shadow: 0 0 12px currentColor; }
+
+  .sidebar-label {
+    font-size: 11.5px;
+    letter-spacing: 0.3px;
+    color: var(--text-secondary);
+    flex: 1;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .sidebar-item.active .sidebar-label { color: var(--text-primary); }
+
+  .sidebar-count {
+    font-size: 10px;
+    color: var(--text-muted);
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    padding: 1px 6px;
+    border-radius: 100px;
+  }
+
+  .sidebar-item.active .sidebar-count {
+    color: var(--accent-cyan);
+    border-color: rgba(77,212,232,0.2);
+    background: var(--accent-cyan-dim);
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    grid-area: main;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    height: calc(100vh - 56px);
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-zone {
+    background: rgba(22,25,33,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-glass), 0 0 0 1px var(--glass-fill) inset;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .search-zone::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  }
+
+  .search-zone:focus-within {
+    border-color: rgba(77,212,232,0.25);
+    box-shadow: var(--shadow-glass), 0 0 24px rgba(77,212,232,0.05);
+  }
+
+  .search-icon {
+    font-size: 16px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+
+  .search-zone:focus-within .search-icon { color: var(--accent-cyan); }
+
+  .search-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text-primary);
+    letter-spacing: 0.3px;
+  }
+
+  .search-input::placeholder { color: var(--text-muted); }
+
+  .search-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-lang {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--accent-mint);
+    background: var(--accent-mint-dim);
+    border: 1px solid rgba(62,207,170,0.15);
+    padding: 3px 8px;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+
+  .search-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, rgba(77,212,232,0.15), rgba(109,130,245,0.15));
+    border: 1px solid rgba(77,212,232,0.2);
+    color: var(--accent-cyan);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: var(--shadow-btn);
+    white-space: nowrap;
+  }
+
+  .search-btn:hover {
+    background: linear-gradient(135deg, rgba(77,212,232,0.22), rgba(109,130,245,0.22));
+    border-color: rgba(77,212,232,0.35);
+    box-shadow: 0 4px 20px rgba(77,212,232,0.15), var(--shadow-btn);
+    transform: translateY(-1px);
+  }
+
+  .search-btn:active { transform: translateY(0); }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: rgba(22,25,33,0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: var(--shadow-glass);
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
+  }
+
+  .stat-card:hover {
+    border-color: var(--glass-border-bright);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-deep);
+  }
+
+  .stat-card.accent-cyan:hover { border-color: rgba(77,212,232,0.2); box-shadow: 0 8px 32px rgba(77,212,232,0.06), var(--shadow-glass); }
+  .stat-card.accent-indigo:hover { border-color: rgba(109,130,245,0.2); box-shadow: 0 8px 32px rgba(109,130,245,0.06), var(--shadow-glass); }
+  .stat-card.accent-mint:hover { border-color: rgba(62,207,170,0.2); box-shadow: 0 8px 32px rgba(62,207,170,0.06), var(--shadow-glass); }
+  .stat-card.accent-amber:hover { border-color: rgba(232,201,77,0.2); box-shadow: 0 8px 32px rgba(232,201,77,0.06), var(--shadow-glass); }
+
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .stat-card.accent-cyan .stat-value { color: var(--accent-cyan); }
+  .stat-card.accent-indigo .stat-value { color: var(--accent-indigo); }
+  .stat-card.accent-mint .stat-value { color: var(--accent-mint); }
+  .stat-card.accent-amber .stat-value { color: var(--accent-amber); }
+
+  .stat-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .stat-delta {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .delta-up { color: var(--accent-mint); background: var(--accent-mint-dim); }
+  .delta-neutral { color: var(--silver-dim); }
+
+  .stat-spark {
+    position: absolute;
+    bottom: 12px; right: 14px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    opacity: 0.35;
+  }
+
+  .spark-bar {
+    width: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: height 0.3s ease;
+  }
+
+  .stat-card.accent-cyan .spark-bar { color: var(--accent-cyan); }
+  .stat-card.accent-indigo .spark-bar { color: var(--accent-indigo); }
+  .stat-card.accent-mint .spark-bar { color: var(--accent-mint); }
+  .stat-card.accent-amber .spark-bar { color: var(--accent-amber); }
+
+  /* ── SCHEME GRID ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+  }
+
+  .section-badge {
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 100px;
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .section-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover { background: var(--frost); border-color: var(--glass-border-bright); color: var(--text-primary); }
+  .filter-btn.active { color: var(--accent-cyan); border-color: rgba(77,212,232,0.2); background: var(--accent-cyan-dim); }
+
+  .scheme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .scheme-card {
+    background: rgba(22,25,33,0.65);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: var(--shadow-glass);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scheme-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  }
+
+  .scheme-card:hover {
+    border-color: var(--glass-border-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+
+  .scheme-card.featured { border-color: rgba(77,212,232,0.12); }
+
+  .scheme-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .scheme-icon-wrap {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .scheme-title-block { flex: 1; min-width: 0; }
+
+  .scheme-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+    line-height: 1.3;
+    letter-spacing: 0.2px;
+  }
+
+  .scheme-category {
+    font-size: 9.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .scheme-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .scheme-tag {
+    font-size: 9.5px;
+    letter-spacing: 0.5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .tag-active { color: var(--accent-mint); background: var(--accent-mint-dim); border: 1px solid rgba(62,207,170,0.15); }
+  .tag-ongoing { color: var(--accent-cyan); background: var(--accent-cyan-dim); border: 1px solid rgba(77,212,232,0.15); }
+  .tag-central { color: var(--accent-indigo); background: var(--accent-indigo-dim); border: 1px solid rgba(109,130,245,0.15); }
+  .tag-state { color: var(--accent-amber); background: var(--accent-amber-dim); border: 1px solid rgba(232,201,77,0.12); }
+
+  .scheme-benefit {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-top: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .scheme-footer {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .scheme-amount {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent-cyan);
+  }
+
+  .scheme-action-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .btn-micro {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+  }
+
+  .btn-ghost {
+    background: var(--glass-fill);
+    border-color: var(--glass-border);
+    color: var(--text-secondary);
+  }
+
+  .btn-ghost:hover {
+    background: var(--frost);
+    border-color: var(--glass-border-bright);
+    color: var(--text-primary);
+  }
+
+  .btn-primary-micro {
+    background: linear-gradient(135deg, rgba(77,212,232,0.12), rgba(109,130,245,0.1));
+    border-color: rgba(77,212,232,0.18);
+    color: var(--accent-cyan);
+  }
+
+  .btn-primary-micro:hover {
+    background: linear-gradient(135deg, rgba(77,212,232,0.2), rgba(109,130,245,0.18));
+    border-color: rgba(77,212,232,0.3);
+    box-shadow: 0 2px 12px rgba(77,212,232,0.12);
+  }
+
+  /* ── RIGHT PANEL ── */
+  .panel {
+    grid-area: panel;
+    background: rgba(13,15,20,0.6);
+    backdrop-filter: blur(16px);
+    border-left: 1px solid var(--glass-border);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    height: calc(100vh - 56px);
+    position: sticky;
+    top: 56px;
+  }
+
+  .panel-section-title {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--glass-border);
+  }
+
+  /* Query Panel */
+  .query-panel {
+    background: rgba(22,25,33,0.7);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: var(--shadow-glass);
+  }
+
+  .query-input-wrap {
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .query-input {
+    width: 100%;
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text-primary);
+    outline: none;
+    resize: none;
+    min-height: 72px;
+    line-height: 1.5;
+    transition: border-color 0.2s;
+  }
+
+  .query-input::placeholder { color: var(--text-muted); }
+  .query-input:focus { border-color: rgba(77,212,232,0.2); }
+
+  .query-btn-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .btn-full {
+    flex: 1;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: center;
+    border: 1px solid transparent;
+  }
+
+  .btn-solid {
+    background: linear-gradient(135deg, rgba(77,212,232,0.18), rgba(109,130,245,0.15));
+    border-color: rgba(77,212,232,0.25);
+    color: var(--accent-cyan);
+    box-shadow: var(--shadow-btn);
+  }
+
+  .btn-solid:hover {
+    background: linear-gradient(135deg, rgba(77,212,232,0.28), rgba(109,130,245,0.24));
+    border-color: rgba(77,212,232,0.4);
+    box-shadow: 0 4px 20px rgba(77,212,232,0.15), var(--shadow-btn);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    border-color: var(--glass-border);
+    color: var(--text-secondary);
+  }
+
+  .btn-outline:hover {
+    background: var(--glass-fill);
+    border-color: var(--glass-border-bright);
+    color: var(--text-primary);
+  }
+
+  /* Language Toggle */
+  .lang-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .lang-chip {
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-size: 9.5px;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    background: transparent;
+  }
+
+  .lang-chip:hover { border-color: var(--glass-border-bright); color: var(--text-secondary); }
+  .lang-chip.active { color: var(--accent-indigo); border-color: rgba(109,130,245,0.25); background: var(--accent-indigo-dim); }
+
+  /* Recent Queries */
+  .recent-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .recent-item:hover {
+    background: var(--glass-fill);
+    border-color: var(--glass-border);
+  }
+
+  .recent-icon {
+    width: 22px; height: 22px;
+    border-radius: 5px;
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+  }
+
+  .recent-text {
+    font-size: 11px;
+    color: var(--text-secondary);
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .recent-time {
+    font-size: 9.5px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+  }
+
+  /* Intent Tags */
+  .intent-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .intent-card {
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .intent-card:hover {
+    background: var(--frost);
+    border-color: var(--glass-border-bright);
+  }
+
+  .intent-emoji { font-size: 14px; margin-bottom: 4px; }
+  .intent-label { font-size: 9.5px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-secondary); }
+
+  /* Active Result Card */
+  .result-card {
+    background: rgba(22,25,33,0.8);
+    border: 1px solid rgba(77,212,232,0.15);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: var(--shadow-glass), 0 0 24px rgba(77,212,232,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo), transparent);
+  }
+
+  .result-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .result-scheme-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--accent-cyan-dim);
+    border: 1px solid rgba(77,212,232,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .result-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .result-sub {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .result-divider {
+    height: 1px;
+    background: var(--glass-border);
+    margin: 10px 0;
+  }
+
+  .result-field { margin-bottom: 8px; }
+
+  .result-field-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+
+  .result-field-value {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .doc-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .doc-chip {
+    font-size: 9.5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(109,130,245,0.08);
+    border: 1px solid rgba(109,130,245,0.12);
+    color: var(--accent-indigo);
+    letter-spacing: 0.3px;
+  }
+
+  .result-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .result-link-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: linear-gradient(135deg, rgba(77,212,232,0.12), rgba(109,130,245,0.1));
+    border: 1px solid rgba(77,212,232,0.2);
+    color: var(--accent-cyan);
+  }
+
+  .result-link-btn:hover {
+    background: linear-gradient(135deg, rgba(77,212,232,0.2), rgba(109,130,245,0.18));
+    box-shadow: 0 4px 16px rgba(77,212,232,0.12);
+    transform: translateY(-1px);
+  }
+
+  /* ── HELPLINE STRIP ── */
+  .helpline-strip {
+    background: linear-gradient(135deg, rgba(232,201,77,0.05), rgba(232,170,77,0.04));
+    border: 1px solid rgba(232,201,77,0.12);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .helpline-strip:hover { border-color: rgba(232,201,77,0.22); background: rgba(232,201,77,0.07); }
+
+  .helpline-icon {
+    font-size: 15px;
+    color: var(--accent-amber);
+  }
+
+  .helpline-text { flex: 1; }
+  .helpline-number { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: var(--accent-amber); }
+  .helpline-label { font-size: 9.5px; letter-spacing: 0.5px; color: var(--text-muted); margin-top: 1px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scheme-card, .stat-card {
+    animation: fadeSlideUp 0.4s ease forwards;
+  }
+
+  .scheme-card:nth-child(1) { animation-delay: 0.05s; }
+  .scheme-card:nth-child(2) { animation-delay: 0.1s; }
+  .scheme-card:nth-child(3) { animation-delay: 0.15s; }
+  .scheme-card:nth-child(4) { animation-delay: 0.2s; }
+  .scheme-card:nth-child(5) { animation-delay: 0.25s; }
+  .scheme-card:nth-child(6) { animation-delay: 0.3s; }
+
+  .stat-card:nth-child(1) { animation-delay: 0.02s; }
+  .stat-card:nth-child(2) { animation-delay: 0.06s; }
+  .stat-card:nth-child(3) { animation-delay: 0.10s; }
+  .stat-card:nth-child(4) { animation-delay: 0.14s; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--text-dim); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* divider line */
+  .vdivider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+    margin: 4px 0;
+  }
+
+  /* ── ELIGIBILITY MATRIX ── */
+  .matrix-wrap {
+    background: rgba(22,25,33,0.7);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: var(--shadow-glass);
+  }
+
+  .matrix-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .matrix-row:last-child { border-bottom: none; }
+
+  .matrix-key {
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .matrix-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+  }
+
+  .matrix-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--text-primary);
+  }
+
+  .matrix-bar-wrap {
+    width: 60px;
+    height: 3px;
+    background: var(--glass-fill);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 3px;
+    display: none;
+  }
+
+  /* ── BOTTOM FOOTER STRIP ── */
+  .bottom-strip {
+    margin-top: auto;
+    padding: 8px 10px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    background: var(--glass-fill);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  .bottom-strip-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent-mint);
+    box-shadow: 0 0 5px var(--accent-mint);
+    flex-shrink: 0;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ════ TOP BAR ════ -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark">L</div>
+      <div>
+        <div class="brand-name">LokSetu-AI</div>
+        <div class="brand-tag">Lok Setu · AI for All Schemes</div>
+      </div>
+    </div>
+
+    <nav class="topbar-nav">
+      <div class="nav-item active">
+        <span class="nav-dot"></span>
+        Dashboard
+      </div>
+      <div class="nav-item">
+        <span class="nav-dot"></span>
+        Schemes
+      </div>
+      <div class="nav-item">
+        <span class="nav-dot"></span>
+        Eligibility
+      </div>
+      <div class="nav-item">
+        <span class="nav-dot"></span>
+        Apply
+      </div>
+      <div class="nav-item">
+        <span class="nav-dot"></span>
+        Track Status
+      </div>
+      <div class="nav-item">
+        <span class="nav-dot"></span>
+        Helpdesk
+      </div>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="status-chip">
+        <span class="status-dot"></span>
+        System Live
+      </div>
+      <div class="icon-btn">🔔</div>
+      <div class="icon-btn">⚙</div>
+      <div class="avatar">AR</div>
+    </div>
+  </header>
+
+  <!-- ════ SIDEBAR ════ -->
+  <aside class="sidebar">
+    <div class="sidebar-section-label">Categories</div>
+
+    <div class="sidebar-item active">
+      <div class="sidebar-icon si-agri">🌾</div>
+      <span class="sidebar-label">Agriculture</span>
+      <span class="sidebar-count">20</span>
+    </div>
+
+    <div class="sidebar-item">
+      <div class="sidebar-icon si-edu">📚</div>
+      <span class="sidebar-label">Education</span>
+      <span class="sidebar-count">15</span>
+    </div>
+
+    <div class="sidebar-item">
+      <div class="sidebar-icon si-health">🏥</div>
+      <span class="sidebar-label">Health</span>
+      <span class="sidebar-count">15</span>
+    </div>
+
+    <div class="sidebar-item">
+      <div class="sidebar-icon si-women">👩</div>
+      <span class="sidebar-label">Women & Child</span>
+      <span class="sidebar-count">14</span>
+    </div>
+
+    <div class="sidebar-item">
+      <div class="sidebar-icon si-employ">💼</div>
+      <span class="sidebar-label">Employment</span>
+      <span class="sidebar-count">15</span>
+    </div>
+
+    <div class="sidebar-item">
+      <div class="sidebar-icon si-finance">🏦</div>
+      <span class="sidebar-label">Finance & Insurance</span>
+      <span class="sidebar-count">11</span>
+    </div>
+
+    <div class="sidebar-item">
+      <div class="sidebar-icon si-housing">🏗</div>
+      <span class="sidebar-label">Housing & Infra</span>
+      <span class="sidebar-count">12</span>
+    </div>
+
+    <div class="sidebar-item">
+      <div class="sidebar-icon si-env">🌱</div>
+      <span class="sidebar-label">Environment & Energy</span>
+      <span class="sidebar-count">10</span>
+    </div>
+
+    <div class="sidebar-item">
+      <div class="sidebar-icon si-food">🍱</div>
+      <span class="sidebar-label">Food Security</span>
+      <span class="sidebar-count">10</span>
+    </div>
+
+    <div class="sidebar-section-label">Quick Access</div>
+
+    <div class="sidebar-item">
+      <div class="sidebar-icon si-finance">⭐</div>
+      <span class="sidebar-label">Saved Schemes</span>
+      <span class="sidebar-count">4</span>
+    </div>
+
+    <div class="sidebar-item">
+      <div class="sidebar-icon si-employ">📋</div>
+      <span class="sidebar-label">Applications</span>
+      <span class="sidebar-count">2</span>
+    </div>
+
+    <div class="sidebar-item">
+      <div class="sidebar-icon si-edu">🔍</div>
+      <span class="sidebar-label">Eligibility Check</span>
+    </div>
+
+    <div class="vdivider" style="margin: 8px 10px;"></div>
+
+    <div class="sidebar-item">
+      <div class="sidebar-icon" style="background: rgba(255,255,255,0.04); color: var(--text-muted);">🌐</div>
+      <span class="sidebar-label">Language</span>
+      <span class="sidebar-count" style="color: var(--accent-indigo)">EN</span>
+    </div>
+
+  </aside>
+
+  <!-- ════ MAIN CONTENT ════ -->
+  <main class="main">
+
+    <!-- Search -->
+    <div class="search-zone">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" type="text"
+        placeholder="Search schemes in English, Hindi, Bengali, Tamil, Telugu... e.g. PM Kisan ke liye kaise apply kare?" />
+      <div class="search-meta">
+        <span class="search-lang">Auto-Lang</span>
+        <button class="search-btn">
+          ⚡ Search
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card accent-cyan">
+        <div class="stat-label">Total Schemes</div>
+        <div class="stat-value">124</div>
+        <div class="stat-sub">
+          <span class="stat-delta delta-up">+6 new</span>
+          this quarter
+        </div>
+        <div class="stat-spark">
+          <div class="spark-bar" style="height:8px"></div>
+          <div class="spark-bar" style="height:14px"></div>
+          <div class="spark-bar" style="height:10px"></div>
+          <div class="spark-bar" style="height:18px"></div>
+          <div class="spark-bar" style="height:12px"></div>
+          <div class="spark-bar" style="height:20px"></div>
+          <div class="spark-bar" style="height:16px"></div>
+        </div>
+      </div>
+
+      <div class="stat-card accent-indigo">
+        <div class="stat-label">Active Schemes</div>
+        <div class="stat-value">118</div>
+        <div class="stat-sub">
+          <span class="stat-delta delta-up">95%</span>
+          <span class="delta-neutral">currently active</span>
+        </div>
+        <div class="stat-spark">
+          <div class="spark-bar" style="height:12px"></div>
+          <div class="spark-bar" style="height:16px"></div>
+          <div class="spark-bar" style="height:18px"></div>
+          <div class="spark-bar" style="height:14px"></div>
+          <div class="spark-bar" style="height:20px"></div>
+          <div class="spark-bar" style="height:18px"></div>
+          <div class="spark-bar" style="height:22px"></div>
+        </div>
+      </div>
+
+      <div class="stat-card accent-mint">
+        <div class="stat-label">Languages Supported</div>
+        <div class="stat-value">8+</div>
+        <div class="stat-sub">
+          <span class="stat-delta delta-up">Regional</span>
+          <span class="delta-neutral">languages</span>
+        </div>
+        <div class="stat-spark">
+          <div class="spark-bar" style="height:10px"></div>
+          <div class="spark-bar" style="height:14px"></div>
+          <div class="spark-bar" style="height:20px"></div>
+          <div class="spark-bar" style="height:16px"></div>
+          <div class="spark-bar" style="height:22px"></div>
+          <div class="spark-bar" style="height:18px"></div>
+          <div class="spark-bar" style="height:22px"></div>
+        </div>
+      </div>
+
+      <div class="stat-card accent-amber">
+        <div class="stat-label">Beneficiary Coverage</div>
+        <div class="stat-value">80cr+</div>
+        <div class="stat-sub">
+          <span class="stat-delta delta-up">PM-JAY</span>
+          <span class="delta-neutral">alone</span>
+        </div>
+        <div class="stat-spark">
+          <div class="spark-bar" style="height:8px"></div>
+          <div class="spark-bar" style="height:18px"></div>
+          <div class="spark-bar" style="height:14px"></div>
+          <div class="spark-bar" style="height:20px"></div>
+          <div class="spark-bar" style="height:16px"></div>
+          <div class="spark-bar" style="height:22px"></div>
+          <div class="spark-bar" style="height:20px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scheme Grid -->
+    <div>
+      <div class="section-header" style="margin-bottom: 12px;">
+        <div class="section-title">
+          <h2>Agriculture & Farmers Welfare</h2>
+          <span class="section-badge">20 Schemes</span>
+        </div>
+        <div class="section-actions">
+          <button class="filter-btn active">All</button>
+          <button class="filter-btn">Central</button>
+          <button class="filter-btn">State</button>
+          <button class="filter-btn">⊞ Grid</button>
+        </div>
+      </div>
+
+      <div class="scheme-grid">
+
+        <!-- Card 1 -->
+        <div class="scheme-card featured">
+          <div class="scheme-card-header">
+            <div class="scheme-icon-wrap si-agri">🌾</div>
+            <div class="scheme-title-block">
+              <div class="scheme-title">PM Kisan Samman Nidhi</div>
+              <div class="scheme-category">Agriculture · Central Govt</div>
+            </div>
+          </div>
+          <div class="scheme-meta">
+            <span class="scheme-tag tag-active">Active</span>
+            <span class="scheme-tag tag-central">Central</span>
+            <span class="scheme-tag tag-ongoing">Ongoing</span>
+          </div>
+          <div class="scheme-benefit">Financial assistance of ₹6,000/year in 3 installments directly to farmers' bank accounts via DBT.</div>
+          <div class="scheme-footer">
+            <div class="scheme-amount">₹6,000 / yr</div>
+            <div class="scheme-action-row">
+              <button class="btn-micro btn-ghost">📋 Eligibility</button>
+              <button class="btn-micro btn-primary-micro">Apply →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="scheme-card">
+          <div class="scheme-card-header">
+            <div class="scheme-icon-wrap si-agri">🌧</div>
+            <div class="scheme-title-block">
+              <div class="scheme-title">PM Fasal Bima Yojana</div>
+              <div class="scheme-category">Agriculture · Insurance</div>
+            </div>
+          </div>
+          <div class="scheme-meta">
+            <span class="scheme-tag tag-active">Active</span>
+            <span class="scheme-tag tag-central">Central</span>
+          </div>
+          <div class="scheme-benefit">Crop insurance for losses due to natural calamities. Minimum premium — 1.5% Rabi, 2% Kharif crops.</div>
+          <div class="scheme-footer">
+            <div class="scheme-amount">1.5–5% premium</div>
+            <div class="scheme-action-row">
+              <button class="btn-micro btn-ghost">📋 Docs</button>
+              <button class="btn-micro btn-primary-micro">Apply →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="scheme-card">
+          <div class="scheme-card-header">
+            <div class="scheme-icon-wrap si-agri">☀️</div>
+            <div class="scheme-title-block">
+              <div class="scheme-title">PM KUSUM Scheme</div>
+              <div class="scheme-category">Solar Irrigation · Energy</div>
+            </div>
+          </div>
+          <div class="scheme-meta">
+            <span class="scheme-tag tag-active">Active</span>
+            <span class="scheme-tag tag-central">Central</span>
+          </div>
+          <div class="scheme-benefit">Solar pump with 60% subsidy. Farmers can also sell surplus solar electricity to DISCOMs for additional income.</div>
+          <div class="scheme-footer">
+            <div class="scheme-amount">60% subsidy</div>
+            <div class="scheme-action-row">
+              <button class="btn-micro btn-ghost">📋 Docs</button>
+              <button class="btn-micro btn-primary-micro">Apply →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="scheme-card">
+          <div class="scheme-card-header">
+            <div class="scheme-icon-wrap si-finance">💳</div>
+            <div class="scheme-title-block">
+              <div class="scheme-title">Kisan Credit Card</div>
+              <div class="scheme-category">Agriculture Finance</div>
+            </div>
+          </div>
+          <div class="scheme-meta">
+            <span class="scheme-tag tag-active">Active</span>
+            <span class="scheme-tag tag-central">Central</span>
+          </div>
+          <div class="scheme-benefit">Short-term crop credit at just 4% interest with government subvention. Covers allied activities too.</div>
+          <div class="scheme-footer">
+            <div class="scheme-amount">4% interest</div>
+            <div class="scheme-action-row">
+              <button class="btn-micro btn-ghost">📋 Docs</button>
+              <button class="btn-micro btn-primary-micro">Apply →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="scheme-card">
+          <div class="scheme-card-header">
+            <div class="scheme-icon-wrap si-agri">🧪</div>
+            <div class="scheme-title-block">
+              <div class="scheme-title">Soil Health Card Scheme</div>
+              <div class="scheme-category">Agriculture · Soil Health</div>
+            </div>
+          </div>
+          <div class="scheme-meta">
+            <span class="scheme-tag tag-active">Active</span>
+            <span class="scheme-tag tag-central">Central</span>
+          </div>
+          <div class="scheme-benefit">Free soil health card with nutrient analysis and precise fertilizer recommendations. Reduces input costs.</div>
+          <div class="scheme-footer">
+            <div class="scheme-amount">Free</div>
+            <div class="scheme-action-row">
+              <button class="btn-micro btn-ghost">📋 Docs</button>
+              <button class="btn-micro btn-primary-micro">Apply →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="scheme-card">
+          <div class="scheme-card-header">
+            <div class="scheme-icon-wrap si-agri">🌿</div>
+            <div class="scheme-title-block">
+              <div class="scheme-title">Paramparagat Krishi Vikas</div>
+              <div class="scheme-category">Organic Farming</div>
+            </div>
+          </div>
+          <div class="scheme-meta">
+            <span class="scheme-tag tag-active">Active</span>
+            <span class="scheme-tag tag-central">Central</span>
+          </div>
+          <div class="scheme-benefit">₹50,000/hectare for 3 years for organic farming. Covers certification, marketing, and organic inputs.</div>
+          <div class="scheme-footer">
+            <div class="scheme-amount">₹50K/ha</div>
+            <div class="scheme-action-row">
+              <button class="btn-micro btn-ghost">📋 Docs</button>
+              <button class="btn-micro btn-primary-micro">Apply →</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ════ RIGHT PANEL ════ -->
+  <aside class="panel">
+
+    <!-- Query Box -->
+    <div>
+      <div class="panel-section-title">Ask in any language</div>
+      <div class="query-panel">
+        <div class="query-input-wrap">
+          <textarea class="query-input"
+            placeholder="e.g. PM Kisan ke liye kaise apply kare?&#10;Ayushman Bharat eligibility kya hai?&#10;PMGKAY ke documents kya chahiye?"></textarea>
+        </div>
+        <div class="query-btn-row">
+          <button class="btn-full btn-solid">⚡ Ask Now</button>
+          <button class="btn-full btn-outline">🎙 Voice</button>
+        </div>
+        <div class="lang-chips" style="margin-top: 10px;">
+          <div class="lang-chip active">EN</div>
+          <div class="lang-chip">हिं</div>
+          <div class="lang-chip">বাং</div>
+          <div class="lang-chip">मरा</div>
+          <div class="lang-chip">தமி</div>
+          <div class="lang-chip">తెలు</div>
+          <div class="lang-chip">ಕನ್ನ</div>
+          <div class="lang-chip">മലയ</div>
+          <div class="lang-chip">ଓଡ଼ି</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Result -->
+    <div>
+      <div class="panel-section-title">Active Result</div>
+      <div class="result-card">
+        <div class="result-header">
+          <div class="result-scheme-icon">🌾</div>
+          <div>
+            <div class="result-name">PM Kisan Samman Nidhi</div>
+            <div class="result-sub">Agriculture · Central Scheme</div>
+          </div>
+        </div>
+        <div class="result-divider"></div>
+
+        <div class="result-field">
+          <div class="result-field-label">Benefit</div>
+          <div class="result-field-value">₹6,000/year in 3 installments via Direct Bank Transfer</div>
+        </div>
+
+        <div class="result-field">
+          <div class="result-field-label">Eligibility</div>
+          <div class="result-field-value">Small & marginal farmers up to 2 hectares. Excludes govt. employees & taxpayers.</div>
+        </div>
+
+        <div class="result-field">
+          <div class="result-field-label">Documents Required</div>
+          <div class="doc-chips">
+            <span class="doc-chip">Aadhaar</span>
+            <span class="doc-chip">Land Records</span>
+            <span class="doc-chip">Bank Account</span>
+            <span class="doc-chip">Mobile No.</span>
+          </div>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-field">
+          <div class="result-field-label">Helpline</div>
+          <div class="result-field-value" style="color: var(--accent-amber);">155261 / 1800-115-526</div>
+        </div>
+
+        <div class="result-actions">
+          <button class="result-link-btn">🌐 Official Site</button>
+          <button class="result-link-btn">📋 Apply Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intent Quick Actions -->
+    <div>
+      <div class="panel-section-title">Query by intent</div>
+      <div class="intent-grid">
+        <div class="intent-card">
+          <div class="intent-emoji">✅</div>
+          <div class="intent-label">Eligibility</div>
+        </div>
+        <div class="intent-card">
+          <div class="intent-emoji">📄</div>
+          <div class="intent-label">Documents</div>
+        </div>
+        <div class="intent-card">
+          <div class="intent-emoji">📝</div>
+          <div class="intent-label">How to Apply</div>
+        </div>
+        <div class="intent-card">
+          <div class="intent-emoji">💰</div>
+          <div class="intent-label">Benefits</div>
+        </div>
+        <div class="intent-card">
+          <div class="intent-emoji">📅</div>
+          <div class="intent-label">Deadline</div>
+        </div>
+        <div class="intent-card">
+          <div class="intent-emoji">🔄</div>
+          <div class="intent-label">Renewal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coverage Matrix -->
+    <div>
+      <div class="panel-section-title">Coverage Matrix</div>
+      <div class="matrix-wrap">
+        <div class="matrix-row">
+          <div class="matrix-key">
+            <span class="matrix-dot" style="background: var(--accent-mint);"></span>
+            Agriculture
+          </div>
+          <div class="matrix-val">20 schemes</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-key">
+            <span class="matrix-dot" style="background: var(--accent-indigo);"></span>
+            Education
+          </div>
+          <div class="matrix-val">15 schemes</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-key">
+            <span class="matrix-dot" style="background: #e87a7a;"></span>
+            Health
+          </div>
+          <div class="matrix-val">15 schemes</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-key">
+            <span class="matrix-dot" style="background: #e882c8;"></span>
+            Women & Child
+          </div>
+          <div class="matrix-val">14 schemes</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-key">
+            <span class="matrix-dot" style="background: var(--accent-cyan);"></span>
+            Employment
+          </div>
+          <div class="matrix-val">15 schemes</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-key">
+            <span class="matrix-dot" style="background: var(--accent-amber);"></span>
+            Finance
+          </div>
+          <div class="matrix-val">11 schemes</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-key">
+            <span class="matrix-dot" style="background: #78b4f5;"></span>
+            Housing
+          </div>
+          <div class="matrix-val">12 schemes</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-key">
+            <span class="matrix-dot" style="background: #5ed4a8;"></span>
+            Environment
+          </div>
+          <div class="matrix-val">10 schemes</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-key">
+            <span class="matrix-dot" style="background: #e8b04d;"></span>
+            Food Security
+          </div>
+          <div class="matrix-val">10 schemes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Helpline -->
+    <div class="helpline-strip">
+      <div class="helpline-icon">📞</div>
+      <div class="helpline-text">
+        <div class="helpline-number">1800-345-6789</div>
+        <div class="helpline-label">National Scheme Helpdesk · Toll Free · 24×7</div>
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted);">→</div>
+    </div>
+
+    <!-- Bottom strip -->
+    <div class="bottom-strip">
+      <span class="bottom-strip-dot"></span>
+      Data synced · india.gov.in · March 2026
+    </div>
+
+  </aside>
+
+</div>
+
+<style>
+  /* ── MODAL OVERLAY ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: #161921;
+    border: 1px solid rgba(77,212,232,0.2);
+    border-radius: 18px;
+    padding: 28px 32px;
+    max-width: 520px;
+    width: 90%;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.7), 0 0 40px rgba(77,212,232,0.06);
+    position: relative;
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 18px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #8898b8; font-size: 16px; border-radius: 8px;
+    width: 30px; height: 30px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.1); color: #e2e8f2; }
+  .modal-title {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 16px; color: #e2e8f2; margin-bottom: 6px;
+  }
+  .modal-sub {
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: #4a5570; margin-bottom: 18px;
+  }
+  .modal-body { font-size: 12.5px; color: #8898b8; line-height: 1.8; }
+  .modal-body strong { color: #d0d8ea; }
+  .modal-body ul { padding-left: 18px; margin-top: 8px; }
+  .modal-body li { margin-bottom: 6px; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .modal-btn-primary {
+    flex: 1; padding: 10px; border-radius: 10px; cursor: pointer;
+    background: linear-gradient(135deg, rgba(77,212,232,0.18), rgba(109,130,245,0.15));
+    border: 1px solid rgba(77,212,232,0.3); color: #4dd4e8;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 1px; text-transform: uppercase; text-align: center;
+    transition: all 0.2s;
+  }
+  .modal-btn-primary:hover { background: linear-gradient(135deg,rgba(77,212,232,0.28),rgba(109,130,245,0.24)); }
+  .modal-btn-ghost {
+    padding: 10px 18px; border-radius: 10px; cursor: pointer;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    color: #6b7591; font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .modal-btn-ghost:hover { background: rgba(255,255,255,0.08); color: #a8b2c8; }
+
+  /* AI answer box */
+  .ai-result-box {
+    background: rgba(77,212,232,0.04);
+    border: 1px solid rgba(77,212,232,0.12);
+    border-radius: 10px; padding: 14px;
+    font-size: 12px; color: #a8b2c8; line-height: 1.8;
+    margin-top: 10px; white-space: pre-wrap; display: none;
+  }
+  .ai-result-box.visible { display: block; }
+  .ai-loading { color: #4a5570; font-style: italic; }
+  .section-hidden { display: none !important; }
+</style>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="schemeModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-sub" id="modalCategory">Agriculture · Central</div>
+    <div class="modal-title" id="modalTitle">Scheme Name</div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="modal-btn-primary" id="modalApplyBtn" onclick="openOfficialSite()">🌐 Apply on Official Site</button>
+      <button class="modal-btn-ghost" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ─── SCHEME DATA ───
+  const SCHEMES_DATA = {
+    agriculture: [
+      {
+        name: "PM Kisan Samman Nidhi", category: "Agriculture · Central Govt",
+        benefit: "₹6,000/year in 3 installments via Direct Bank Transfer to farmers.",
+        eligibility: "Small & marginal farmers with up to 2 hectares of land. Excludes govt. employees & income taxpayers.",
+        documents: ["Aadhaar Card", "Land Records / Khatoni", "Bank Account Details", "Mobile Number"],
+        apply: "Apply online at pmkisan.gov.in or visit your nearest Common Service Centre (CSC).",
+        website: "https://pmkisan.gov.in", helpline: "155261 / 1800-115-526",
+        amount: "₹6,000 / yr", icon: "🌾", tags: ["Active","Central","Ongoing"]
+      },
+      {
+        name: "PM Fasal Bima Yojana", category: "Agriculture · Insurance",
+        benefit: "Crop insurance covering losses from natural calamities. Premium as low as 1.5% for Rabi crops.",
+        eligibility: "All farmers growing notified crops. Compulsory for loanee farmers, voluntary for others.",
+        documents: ["Aadhaar Card", "Bank Passbook", "Land Records", "Sowing Certificate"],
+        apply: "Apply via your bank, insurance company, or pmfby.gov.in before crop season deadline.",
+        website: "https://pmfby.gov.in", helpline: "1800-200-7710",
+        amount: "1.5–5% premium", icon: "🌧️", tags: ["Active","Central"]
+      },
+      {
+        name: "PM KUSUM Scheme", category: "Solar Irrigation · Energy",
+        benefit: "60% subsidy on solar pumps. Farmers can sell surplus electricity to DISCOMs for extra income.",
+        eligibility: "Individual farmers, water user associations, farmer producer organisations.",
+        documents: ["Aadhaar Card", "Land Records", "Bank Account", "Electricity Bill"],
+        apply: "Apply through your State Agriculture or Energy Department portal.",
+        website: "https://mnre.gov.in/solar/schemes", helpline: "1800-180-3333",
+        amount: "60% subsidy", icon: "☀️", tags: ["Active","Central"]
+      },
+      {
+        name: "Kisan Credit Card", category: "Agriculture Finance",
+        benefit: "Short-term crop credit at just 4% interest with government subvention. Covers allied activities.",
+        eligibility: "All farmers, tenant farmers, sharecroppers, and self-help groups involved in agriculture.",
+        documents: ["Aadhaar Card", "Land Records", "Passport Photo", "Bank Account"],
+        apply: "Apply at any nationalised bank, RRB, or cooperative bank. Use pmkisan.gov.in for KCC via PM Kisan.",
+        website: "https://www.nabard.org", helpline: "1800-180-1551",
+        amount: "4% interest", icon: "💳", tags: ["Active","Central"]
+      },
+      {
+        name: "Soil Health Card Scheme", category: "Agriculture · Soil Health",
+        benefit: "Free soil health card with nutrient analysis and precise fertilizer recommendations.",
+        eligibility: "All farmers in India. Free of cost.",
+        documents: ["Aadhaar Card", "Land Details"],
+        apply: "Contact your nearest Agriculture Department or Krishi Vigyan Kendra (KVK).",
+        website: "https://soilhealth.dac.gov.in", helpline: "1800-180-1551",
+        amount: "Free", icon: "🧪", tags: ["Active","Central"]
+      },
+      {
+        name: "Paramparagat Krishi Vikas", category: "Organic Farming",
+        benefit: "₹50,000/hectare for 3 years covering certification, marketing, and organic inputs.",
+        eligibility: "Farmers forming clusters of 50 members covering 50 acres for organic farming.",
+        documents: ["Aadhaar Card", "Land Records", "Group Formation Certificate"],
+        apply: "Apply through State Agriculture Departments under PKVY scheme.",
+        website: "https://pgsindia-ncof.gov.in", helpline: "1800-180-1551",
+        amount: "₹50K/ha", icon: "🌿", tags: ["Active","Central"]
+      }
+    ],
+    education: [
+      {
+        name: "PM Scholarship Scheme", category: "Education · Central",
+        benefit: "₹2,500/month for boys and ₹3,000/month for girls for professional courses.",
+        eligibility: "Children of ex-servicemen/ex-coast guard. Minimum 60% in Class 12.",
+        documents: ["Aadhaar Card", "12th Marksheet", "ESM Certificate", "Bank Account"],
+        apply: "Apply online at ksb.gov.in during the scholarship window.",
+        website: "https://ksb.gov.in", helpline: "1800-115-6768",
+        amount: "₹3,000/month", icon: "📚", tags: ["Active","Central"]
+      },
+      {
+        name: "National Means-cum-Merit Scholarship", category: "Education · Merit",
+        benefit: "₹12,000/year scholarship for meritorious students from Class 9 to 12.",
+        eligibility: "Students of Class 8 who pass NMMS exam with family income below ₹3.5 lakh/year.",
+        documents: ["Aadhaar Card", "Income Certificate", "School Bonafide", "Bank Account"],
+        apply: "Apply through your State Education Department or scholarships.gov.in.",
+        website: "https://scholarships.gov.in", helpline: "0120-6619540",
+        amount: "₹12,000/yr", icon: "🎓", tags: ["Active","Central"]
+      }
+    ],
+    health: [
+      {
+        name: "Ayushman Bharat PM-JAY", category: "Health · Central",
+        benefit: "Health cover of ₹5 lakh per family per year for secondary and tertiary hospitalisation.",
+        eligibility: "Families listed in SECC 2011 database. Over 10 crore families covered.",
+        documents: ["Aadhaar Card", "Ration Card", "PMJAY e-Card"],
+        apply: "Check eligibility at pmjay.gov.in. Get e-card from empanelled hospital or CSC.",
+        website: "https://pmjay.gov.in", helpline: "14555",
+        amount: "₹5L/family/yr", icon: "🏥", tags: ["Active","Central"]
+      }
+    ],
+    women: [
+      {
+        name: "Sukanya Samriddhi Yojana", category: "Women & Child · Savings",
+        benefit: "High-interest savings scheme (8.2% p.a.) for girl child's education and marriage.",
+        eligibility: "Girl child below 10 years. Parents/guardians can open account in any post office or bank.",
+        documents: ["Girl's Birth Certificate", "Aadhaar Card", "Parent's ID & Address Proof"],
+        apply: "Open account at any Post Office or authorised bank branch.",
+        website: "https://www.indiapost.gov.in", helpline: "1800-425-2440",
+        amount: "8.2% p.a.", icon: "👩", tags: ["Active","Central"]
+      }
+    ],
+    employment: [
+      {
+        name: "MGNREGS (NREGA)", category: "Employment · Rural",
+        benefit: "100 days guaranteed wage employment per year to rural households at ₹220-350/day.",
+        eligibility: "Any adult member of a rural household willing to do unskilled manual work.",
+        documents: ["Aadhaar Card", "Job Card (from Gram Panchayat)", "Bank Account"],
+        apply: "Apply for Job Card at your Gram Panchayat office.",
+        website: "https://nrega.nic.in", helpline: "1800-111-555",
+        amount: "100 days/yr", icon: "💼", tags: ["Active","Central"]
+      }
+    ],
+    finance: [
+      {
+        name: "PM Mudra Yojana", category: "Finance · MSME Loan",
+        benefit: "Collateral-free loans up to ₹10 lakh for small businesses under Shishu, Kishore, Tarun categories.",
+        eligibility: "Non-farm small/micro enterprises, shops, vendors, artisans.",
+        documents: ["Aadhaar Card", "PAN Card", "Business Proof", "Bank Statements"],
+        apply: "Apply at any bank, MFI, or online at mudra.org.in or Jan Samarth Portal.",
+        website: "https://mudra.org.in", helpline: "1800-180-1111",
+        amount: "Upto ₹10L", icon: "🏦", tags: ["Active","Central"]
+      }
+    ],
+    housing: [
+      {
+        name: "PM Awas Yojana – Gramin", category: "Housing · Rural",
+        benefit: "₹1.2–1.3 lakh financial assistance for construction of pucca house in rural areas.",
+        eligibility: "Homeless or kutcha house dwellers listed in SECC 2011. Priority to SC/ST, minorities.",
+        documents: ["Aadhaar Card", "Job Card", "Bank Account", "Land Ownership Proof"],
+        apply: "Apply through your Gram Panchayat or pmayg.nic.in.",
+        website: "https://pmayg.nic.in", helpline: "1800-11-6446",
+        amount: "₹1.3L grant", icon: "🏗️", tags: ["Active","Central"]
+      }
+    ],
+    environment: [
+      {
+        name: "National Solar Mission", category: "Environment · Solar Energy",
+        benefit: "Subsidy on solar rooftop panels. Reduce electricity bills significantly.",
+        eligibility: "Residential, commercial, industrial, and institutional consumers.",
+        documents: ["Aadhaar Card", "Electricity Bill", "Property Proof"],
+        apply: "Apply through your State DISCOM or solarrooftop.gov.in.",
+        website: "https://solarrooftop.gov.in", helpline: "1800-180-3333",
+        amount: "40% subsidy", icon: "🌱", tags: ["Active","Central"]
+      }
+    ],
+    food: [
+      {
+        name: "PM Garib Kalyan Anna Yojana", category: "Food Security · Central",
+        benefit: "5 kg free food grain (rice/wheat) per person per month under NFSA.",
+        eligibility: "All beneficiaries under National Food Security Act — about 81 crore people.",
+        documents: ["Ration Card", "Aadhaar Card"],
+        apply: "No application needed. Get grain from your designated Fair Price Shop (FPS).",
+        website: "https://dfpd.gov.in", helpline: "1967",
+        amount: "5 kg/person/mo", icon: "🍱", tags: ["Active","Central"]
+      }
+    ]
+  };
+
+  let currentScheme = null;
+  let currentCategory = 'agriculture';
+
+  // ─── MODAL LOGIC ───
+  function openModal(schemeName, mode) {
+    const allSchemes = Object.values(SCHEMES_DATA).flat();
+    const scheme = allSchemes.find(s => s.name === schemeName);
+    if (!scheme) return;
+    currentScheme = scheme;
+
+    document.getElementById('modalCategory').textContent = scheme.category;
+    document.getElementById('modalTitle').textContent = scheme.name;
+
+    let html = '';
+    if (mode === 'apply') {
+      html = `
+        <strong>How to Apply</strong><br>
+        ${scheme.apply}<br><br>
+        <strong>Documents Required:</strong>
+        <ul>${scheme.documents.map(d => `<li>${d}</li>`).join('')}</ul>
+        <strong>Helpline:</strong> <span style="color:#e8c94d">${scheme.helpline}</span>
+      `;
+      document.getElementById('modalApplyBtn').textContent = '🌐 Apply on Official Site';
+    } else if (mode === 'eligibility') {
+      html = `
+        <strong>Eligibility Criteria</strong><br><br>
+        ${scheme.eligibility}<br><br>
+        <strong>Benefit:</strong> ${scheme.benefit}<br><br>
+        <strong>Helpline:</strong> <span style="color:#e8c94d">${scheme.helpline}</span>
+      `;
+      document.getElementById('modalApplyBtn').textContent = '📝 Proceed to Apply';
+    }
+
+    document.getElementById('modalBody').innerHTML = html;
+    document.getElementById('schemeModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('schemeModal').classList.remove('open');
+  }
+
+  function openOfficialSite() {
+    if (currentScheme) window.open(currentScheme.website, '_blank');
+    closeModal();
+  }
+
+  document.getElementById('schemeModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ─── RENDER SCHEME GRID ───
+  function renderSchemes(category) {
+    const schemes = SCHEMES_DATA[category] || [];
+    const grid = document.querySelector('.scheme-grid');
+    const sectionTitle = document.querySelector('.section-title h2');
+    const sectionBadge = document.querySelector('.section-badge');
+
+    const categoryNames = {
+      agriculture: 'Agriculture & Farmers Welfare',
+      education: 'Education',
+      health: 'Health',
+      women: 'Women & Child',
+      employment: 'Employment',
+      finance: 'Finance & Insurance',
+      housing: 'Housing & Infrastructure',
+      environment: 'Environment & Energy',
+      food: 'Food Security'
+    };
+
+    sectionTitle.textContent = categoryNames[category] || 'Schemes';
+    sectionBadge.textContent = schemes.length + ' Schemes';
+
+    grid.innerHTML = schemes.map(s => `
+      <div class="scheme-card featured">
+        <div class="scheme-card-header">
+          <div class="scheme-icon-wrap si-agri">${s.icon}</div>
+          <div class="scheme-title-block">
+            <div class="scheme-title">${s.name}</div>
+            <div class="scheme-category">${s.category}</div>
+          </div>
+        </div>
+        <div class="scheme-meta">
+          ${s.tags.map(t => `<span class="scheme-tag tag-${t.toLowerCase()}">${t}</span>`).join('')}
+        </div>
+        <div class="scheme-benefit">${s.benefit}</div>
+        <div class="scheme-footer">
+          <div class="scheme-amount">${s.amount}</div>
+          <div class="scheme-action-row">
+            <button class="btn-micro btn-ghost" onclick="openModal('${s.name}', 'eligibility')">✅ Eligibility</button>
+            <button class="btn-micro btn-primary-micro" onclick="openModal('${s.name}', 'apply')">Apply →</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // Re-attach hover glow
+    grid.querySelectorAll('.scheme-card').forEach(card => {
+      card.addEventListener('mouseenter', () => card.style.background = 'rgba(28,31,41,0.85)');
+      card.addEventListener('mouseleave', () => card.style.background = '');
+    });
+  }
+
+  // ─── SIDEBAR CATEGORY CLICK ───
+  const categoryMap = {
+    'Agriculture': 'agriculture',
+    'Education': 'education',
+    'Health': 'health',
+    'Women & Child': 'women',
+    'Employment': 'employment',
+    'Finance & Insurance': 'finance',
+    'Housing & Infra': 'housing',
+    'Environment & Energy': 'environment',
+    'Food Security': 'food'
+  };
+
+  document.querySelectorAll('.sidebar-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const label = item.querySelector('.sidebar-label')?.textContent?.trim();
+      const cat = categoryMap[label];
+      if (cat) {
+        document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        currentCategory = cat;
+        renderSchemes(cat);
+        // scroll main into view
+        document.querySelector('.main').scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ─── NAV ITEM CLICK ───
+  const navActions = {
+    'Schemes': () => { renderSchemes(currentCategory); },
+    'Eligibility': () => {
+      const schemes = SCHEMES_DATA[currentCategory] || [];
+      if (schemes[0]) openModal(schemes[0].name, 'eligibility');
+    },
+    'Apply': () => {
+      const schemes = SCHEMES_DATA[currentCategory] || [];
+      if (schemes[0]) openModal(schemes[0].name, 'apply');
+    },
+    'Track Status': () => { window.open('https://pmkisan.gov.in/BeneficiaryStatus.aspx', '_blank'); },
+    'Helpdesk': () => { window.open('https://pgportal.gov.in', '_blank'); }
+  };
+
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+      const label = item.textContent.trim();
+      if (navActions[label]) navActions[label]();
+    });
+  });
+
+  // ─── FILTER BUTTONS (All / Central / State) ───
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const siblings = btn.parentElement.querySelectorAll('.filter-btn');
+      siblings.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // Future: filter cards by Central/State
+    });
+  });
+
+  // ═══════════════════════════════════════════════════
+  // ─── LANGUAGE CONFIG ───
+  // Maps chip label → { lang code for speech, BCP-47 for TTS, placeholder text }
+  // ═══════════════════════════════════════════════════
+  const LANG_CONFIG = {
+    'EN':   { code: 'en-IN',  tts: 'en-IN',  name: 'English',   placeholder: 'Ask about any government scheme... e.g. PM Kisan eligibility?' },
+    'हिं':  { code: 'hi-IN',  tts: 'hi-IN',  name: 'Hindi',     placeholder: 'कोई भी सरकारी योजना के बारे में पूछें... जैसे PM Kisan ke liye kaise apply kare?' },
+    'বাং':  { code: 'bn-IN',  tts: 'bn-IN',  name: 'Bengali',   placeholder: 'যেকোনো সরকারি প্রকল্প সম্পর্কে জিজ্ঞাসা করুন... যেমন PM Kisan eligibility ki?' },
+    'मरा':  { code: 'mr-IN',  tts: 'mr-IN',  name: 'Marathi',   placeholder: 'कोणत्याही सरकारी योजनेबद्दल विचारा... उदा. PM Kisan kase apply kare?' },
+    'தமி':  { code: 'ta-IN',  tts: 'ta-IN',  name: 'Tamil',     placeholder: 'எந்த அரசு திட்டத்தைப் பற்றியும் கேளுங்கள்... எ.கா. PM Kisan eligibility?' },
+    'తెలు': { code: 'te-IN',  tts: 'te-IN',  name: 'Telugu',    placeholder: 'ఏదైనా ప్రభుత్వ పథకం గురించి అడగండి... ఉదా. PM Kisan ela apply cheyali?' },
+    'ಕನ್ನ': { code: 'kn-IN',  tts: 'kn-IN',  name: 'Kannada',   placeholder: 'ಯಾವುದೇ ಸರ್ಕಾರಿ ಯೋಜನೆಯ ಬಗ್ಗೆ ಕೇಳಿ... ಉದಾ. PM Kisan hege apply madali?' },
+    'മലയ': { code: 'ml-IN',  tts: 'ml-IN',  name: 'Malayalam', placeholder: 'ഏതെങ്കിലും സർക്കാർ പദ്ധതിയെ കുറിച്ച് ചോദിക്കൂ... ഉദാ. PM Kisan eligibility?' },
+    'ଓଡ଼ି': { code: 'or-IN',  tts: 'hi-IN',  name: 'Odia',      placeholder: 'ଯେକୌଣସି ସରକାରୀ ଯୋଜନା ବିଷୟରେ ପଚାରନ୍ତୁ...' }
+  };
+
+  let activeLang = 'EN';
+  let isListening = false;
+  let recognition = null;
+
+  // ─── LANGUAGE CHIP CLICK → switch UI language ───
+  document.querySelectorAll('.lang-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.lang-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeLang = chip.textContent.trim();
+      const cfg = LANG_CONFIG[activeLang] || LANG_CONFIG['EN'];
+
+      // Update placeholder on both query boxes
+      document.querySelector('.query-input').placeholder = cfg.placeholder;
+      document.querySelector('.search-input').placeholder = cfg.placeholder;
+
+      // Update search lang badge
+      const badge = document.querySelector('.search-lang');
+      if (badge) badge.textContent = cfg.name;
+
+      // Stop any ongoing speech
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      stopVoice();
+    });
+  });
+
+  // ─── INTENT CARDS → pre-fill query in active language ───
+  const intentQueries = {
+    EN:   { Eligibility: 'PM Kisan eligibility kya hai?', Documents: 'PM Kisan ke liye documents kya chahiye?', 'How to Apply': 'PM Kisan ke liye kaise apply kare?', Benefits: 'PM Kisan se kitna milega?', Deadline: 'PM Kisan ki last date kya hai?', Renewal: 'PM Kisan renewal kaise kare?' },
+    'हिं':{ Eligibility: 'PM Kisan ke liye kaun eligible hai?', Documents: 'PM Kisan ke kaagaz kya chahiye?', 'How to Apply': 'PM Kisan mein kaise apply karen?', Benefits: 'PM Kisan se kitna paisa milta hai?', Deadline: 'PM Kisan ki antim tithi kya hai?', Renewal: 'PM Kisan ka navenikaran kaise kare?' },
+    'বাং':{ Eligibility: 'PM Kisan-এ eligible ke?', Documents: 'PM Kisan-এর জন্য কী কী কাগজ লাগবে?', 'How to Apply': 'PM Kisan-এ কীভাবে apply করবো?', Benefits: 'PM Kisan থেকে কত পাবো?', Deadline: 'PM Kisan-এর শেষ তারিখ কবে?', Renewal: 'PM Kisan renewal kivabe korbo?' },
+    'मरा':{ Eligibility: 'PM Kisan sathi kon eligible aahe?', Documents: 'PM Kisan sathi kai kaagad pahije?', 'How to Apply': 'PM Kisan sathi kase apply karave?', Benefits: 'PM Kisan madhun kitka milel?', Deadline: 'PM Kisan chi shevtchi tarikh kiti?', Renewal: 'PM Kisan renewal kase karave?' },
+    'தமி':{ Eligibility: 'PM Kisan thaguthi yaar?', Documents: 'PM Kisan ku documents enna?', 'How to Apply': 'PM Kisan ku yeppadi apply?', Benefits: 'PM Kisan lam palan enna?', Deadline: 'PM Kisan deadline enna?', Renewal: 'PM Kisan renewal eppadi?' },
+    'తెలు':{ Eligibility: 'PM Kisan ki evaru arhulu?', Documents: 'PM Kisan ki emi kaagitaalu kavali?', 'How to Apply': 'PM Kisan ki ela apply cheyali?', Benefits: 'PM Kisan nundi entha vastundi?', Deadline: 'PM Kisan chivari tariku emi?', Renewal: 'PM Kisan renewal ela cheyali?' },
+    'ಕನ್ನ':{ Eligibility: 'PM Kisan ge yaru eligible?', Documents: 'PM Kisan ge yaava documents beku?', 'How to Apply': 'PM Kisan ge hege apply madali?', Benefits: 'PM Kisan ninda eshtu siguttade?', Deadline: 'PM Kisan deadline yaavaga?', Renewal: 'PM Kisan renewal hege madali?' },
+    'മലയ':{ Eligibility: 'PM Kisan eligibility aano?', Documents: 'PM Kisan nu ent documents venam?', 'How to Apply': 'PM Kisan il epidi apply cheyyan?', Benefits: 'PM Kisan il etra kittu?', Deadline: 'PM Kisan deadline ent?', Renewal: 'PM Kisan renewal epidi?' },
+    'ଓଡ଼ି':{ Eligibility: 'PM Kisan ପାଇଁ କିଏ eligible?', Documents: 'PM Kisan ପାଇଁ କଣ କଣ ଦରକାର?', 'How to Apply': 'PM Kisan ରେ କିପରି apply କରିବେ?', Benefits: 'PM Kisan ରୁ କେତେ ମିଳିବ?', Deadline: 'PM Kisan ର ଶେଷ ତାରିଖ?', Renewal: 'PM Kisan renewal କିପରି?' }
+  };
+
+  document.querySelectorAll('.intent-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.intent-card').forEach(c => {
+        c.style.borderColor = '';
+        c.style.background = '';
+      });
+      card.style.borderColor = 'rgba(77,212,232,0.25)';
+      card.style.background = 'rgba(77,212,232,0.06)';
+      const label = card.querySelector('.intent-label')?.textContent?.trim();
+      const queries = intentQueries[activeLang] || intentQueries['EN'];
+      if (queries[label]) {
+        document.querySelector('.query-input').value = queries[label];
+      }
+    });
+  });
+
+  // ─── SEARCH INPUT GLOW ───
+  const searchInput = document.querySelector('.search-input');
+  searchInput.addEventListener('input', () => {
+    const zone = searchInput.closest('.search-zone');
+    zone.style.borderColor = searchInput.value.length > 0 ? 'rgba(77,212,232,0.3)' : '';
+  });
+
+  // ─── SEARCH BUTTON → calls Lambda ───
+  document.querySelector('.search-btn').addEventListener('click', () => {
+    const q = searchInput.value.trim();
+    if (q) askLambda(q);
+  });
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const q = searchInput.value.trim();
+      if (q) askLambda(q);
+    }
+  });
+
+  // ─── ASK NOW BUTTON → calls Lambda ───
+  document.querySelector('.btn-solid').addEventListener('click', () => {
+    const q = document.querySelector('.query-input').value.trim();
+    if (q) askLambda(q);
+  });
+
+  // ─── RESULT PANEL BUTTONS ───
+  document.querySelector('.result-link-btn').addEventListener('click', () => {
+    window.open('https://pmkisan.gov.in', '_blank');
+  });
+  document.querySelectorAll('.result-link-btn')[1]?.addEventListener('click', () => {
+    window.open('https://pmkisan.gov.in/RegistrationFormMobile.aspx', '_blank');
+  });
+
+  // ═══════════════════════════════════════════════════
+  // ─── VOICE INPUT (Speech Recognition) ───
+  // Uses Web Speech API — works in Chrome, Edge, Safari
+  // ═══════════════════════════════════════════════════
+  const voiceBtn = document.querySelector('.btn-outline');
+  const queryInput = document.querySelector('.query-input');
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    // Browser doesn't support — show tooltip
+    voiceBtn.title = 'Voice not supported in this browser. Try Chrome or Edge.';
+    voiceBtn.style.opacity = '0.5';
+    voiceBtn.style.cursor = 'not-allowed';
+  } else {
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = true;
+
+    recognition.onstart = () => {
+      isListening = true;
+      voiceBtn.textContent = '🔴 Listening...';
+      voiceBtn.style.borderColor = 'rgba(232,100,100,0.5)';
+      voiceBtn.style.color = '#e87a7a';
+      queryInput.placeholder = '🎙️ Speak now...';
+    };
+
+    recognition.onresult = (event) => {
+      let interim = '';
+      let final = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const t = event.results[i][0].transcript;
+        if (event.results[i].isFinal) final += t;
+        else interim += t;
+      }
+      queryInput.value = final || interim;
+    };
+
+    recognition.onend = () => {
+      stopVoice();
+      const q = queryInput.value.trim();
+      if (q) {
+        // Auto-send after voice input
+        setTimeout(() => askLambda(q), 300);
+      }
+    };
+
+    recognition.onerror = (e) => {
+      stopVoice();
+      if (e.error === 'not-allowed') {
+        queryInput.value = '⚠️ Microphone permission denied. Please allow mic access.';
+      } else if (e.error === 'no-speech') {
+        queryInput.value = '';
+        queryInput.placeholder = 'No speech detected. Try again.';
+      }
+    };
+
+    voiceBtn.addEventListener('click', () => {
+      if (isListening) {
+        recognition.stop();
+      } else {
+        const cfg = LANG_CONFIG[activeLang] || LANG_CONFIG['EN'];
+        recognition.lang = cfg.code;
+        queryInput.value = '';
+        recognition.start();
+      }
+    });
+  }
+
+  function stopVoice() {
+    isListening = false;
+    voiceBtn.textContent = '🎙 Voice';
+    voiceBtn.style.borderColor = '';
+    voiceBtn.style.color = '';
+    const cfg = LANG_CONFIG[activeLang] || LANG_CONFIG['EN'];
+    queryInput.placeholder = cfg.placeholder;
+  }
+
+  // ═══════════════════════════════════════════════════
+  // ─── TEXT-TO-SPEECH (Read answer aloud) ───
+  // ═══════════════════════════════════════════════════
+  function speakText(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const cfg = LANG_CONFIG[activeLang] || LANG_CONFIG['EN'];
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = cfg.tts;
+    utter.rate = 0.92;
+    utter.pitch = 1;
+    // Try to find a matching voice
+    const voices = window.speechSynthesis.getVoices();
+    const match = voices.find(v => v.lang.startsWith(cfg.tts.split('-')[0]));
+    if (match) utter.voice = match;
+    window.speechSynthesis.speak(utter);
+  }
+
+  // ═══════════════════════════════════════════════════
+  // ─── LAMBDA API CALL ───
+  // ═══════════════════════════════════════════════════
+  async function askLambda(question) {
+    // ⚠️ Replace with your actual Lambda API Gateway URL
+    const LAMBDA_URL = 'https://2cy1tsf0sf.execute-api.us-east-1.amazonaws.com/default/ask';
+
+    const resultName = document.querySelector('.result-name');
+    const resultSub  = document.querySelector('.result-sub');
+    const resultFields = document.querySelectorAll('.result-field-value');
+
+    resultName.textContent = '⏳ Thinking...';
+    resultSub.textContent  = question.substring(0, 45) + '...';
+    if (resultFields[0]) resultFields[0].textContent = 'Fetching answer from AI...';
+
+    try {
+      const response = await fetch(LAMBDA_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+
+      const data = await response.json();
+      const answer = data.answer || 'No answer found.';
+      const detectedLang = data.language_detected || 'english';
+
+      resultName.textContent = '💬 AI Answer';
+      resultSub.textContent  = '🌐 Language: ' + detectedLang;
+      if (resultFields[0]) resultFields[0].textContent = answer;
+      if (resultFields[1]) resultFields[1].textContent = 'Ask another question above ↑';
+
+      // Auto read aloud the answer
+      speakText(answer);
+
+    } catch (err) {
+      resultName.textContent = '⚠️ Connection Error';
+      resultSub.textContent  = 'Check your Lambda API Gateway URL';
+      if (resultFields[0]) resultFields[0].textContent =
+        'Could not reach the server. Set your API Gateway URL in the HTML. Error: ' + err.message;
+    }
+  }
+
+  // ─── INIT ───
+  renderSchemes('agriculture');
+
+</script>
+</body>
+</html>
